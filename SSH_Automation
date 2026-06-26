@@ -1,0 +1,66 @@
+#!/bin/bash
+
+read -p "Enter Server IP: " SERVER
+read -p "Enter Username: " USER
+
+while true
+do
+clear
+
+echo "==============================="
+echo " SSH ADMIN TOOLKIT"
+echo "==============================="
+echo "1. System Information"
+echo "2. Check Uptime"
+echo "3. Memory Usage"
+echo "4. Disk Usage"
+echo "5. Running Processes"
+echo "6. Check Logged-in Users"
+echo "7. Execute Custom Command"
+echo "8. Exit"
+
+read -p "Choose Option: " choice
+
+case $choice in
+
+1)
+ssh $USER@$SERVER "hostnamectl"
+;;
+
+2)
+ssh $USER@$SERVER "uptime"
+;;
+
+3)
+ssh $USER@$SERVER "free -h"
+;;
+
+4)
+ssh $USER@$SERVER "df -h"
+;;
+
+5)
+ssh $USER@$SERVER "ps aux | head"
+;;
+
+6)
+ssh $USER@$SERVER "who"
+;;
+
+7)
+read -p "Enter Command: " cmd
+ssh $USER@$SERVER "$cmd"
+;;
+
+8)
+exit
+;;
+
+*)
+echo "Invalid Option"
+;;
+
+esac
+
+read -p "Press Enter..."
+done
